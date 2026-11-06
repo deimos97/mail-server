@@ -58,14 +58,14 @@ class SeoController extends Controller
 
         ## Conseguir una cuenta
 
-        - Web: {$home}
+        - [Web]({$home})
         - Se elige el nombre (tunombre@{$domain}) y un plan. Los nombres de pocos caracteres tienen un suplemento mensual y solo se pueden coger con planes de pago.
-        - Comprobar si un nombre está libre: `GET {$api}?local=tunombre` (JSON; limitado por IP).
-        - Planes y precios en JSON: `GET {$plansApi}`
-        - Empezar el alta con el nombre elegido: {$signup}?nombre=tunombre (el usuario completa el resto).
+        - [Comprobar si un nombre está libre]({$api}?local=tunombre): `GET` (JSON; limitado por IP).
+        - [Planes y precios en JSON]({$plansApi}): `GET`
+        - [Empezar el alta con el nombre elegido]({$signup}?nombre=tunombre): el usuario completa el resto.
         - Agentes en el navegador: la web expone herramientas WebMCP (`comprobar_disponibilidad`, `listar_planes`, `empezar_alta`).
-        - Estado del servicio: {$status}
-        - Ayuda y contacto (abre un ticket; respondemos por email): {$support}
+        - [Estado del servicio]({$status})
+        - [Ayuda y contacto]({$support}): abre un ticket; respondemos por email.
 
         ## Planes
 
@@ -76,7 +76,7 @@ class SeoController extends Controller
         - IMAP: mail.{$domain}, puerto 993, SSL/TLS
         - SMTP: mail.{$domain}, puerto 465 (SSL/TLS) o 587 (STARTTLS)
         - Usuario: la dirección completa
-        - Webmail: https://webmail.{$domain}
+        - [Webmail](https://webmail.{$domain})
         MD;
 
         return response($text."\n", 200, ['Content-Type' => 'text/plain; charset=UTF-8']);

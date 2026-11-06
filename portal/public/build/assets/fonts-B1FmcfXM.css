@@ -1,0 +1,48 @@
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/build/assets/inter-400-normal-C38fXH4l.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/build/assets/inter-500-normal-Cerq10X2.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/build/assets/inter-700-normal-Yt3aPRUw.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url("/build/assets/inter-800-normal-BYj_oED-.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial");
+  ascent-override: 89.54%;
+  descent-override: 22.30%;
+  line-gap-override: 0.00%;
+  size-adjust: 108.19%;
+}
+
+:root {
+  --font-inter: "Inter", "Inter fallback";
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}

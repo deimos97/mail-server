@@ -131,7 +131,7 @@
                 <span class="flex h-5 w-5 flex-col overflow-hidden rounded-[5px] ring-1 ring-white/20" aria-hidden="true">
                     <span class="h-1/4 bg-rojo"></span><span class="h-1/2 bg-amarillo"></span><span class="h-1/4 bg-rojo"></span>
                 </span>
-                <span>unagrandeylibre<span class="text-white/40">.es</span></span>
+                <span>unagrandeylibre<span class="text-white/50">.es</span></span>
             </a>
             <nav class="hidden items-center gap-1 text-sm text-white/60 md:flex">
                 <a href="#producto" class="rounded-full px-3 py-1.5 transition hover:text-white">Producto</a>
@@ -178,7 +178,7 @@
                             <input id="nombre" x-ref="input" x-model="local" type="text" name="nombre"
                                    placeholder="tunombre" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"
                                    maxlength="64" enterkeyhint="go"
-                                   class="min-w-0 flex-1 bg-transparent py-3.5 pl-4 pr-1 text-right font-mono text-lg text-white outline-none placeholder:text-white/30 sm:text-xl"
+                                   class="min-w-0 flex-1 bg-transparent py-3.5 pl-4 pr-1 text-right font-mono text-lg text-white outline-none placeholder:text-white/50 sm:text-xl"
                                    :aria-invalid="result && !result.available"
                                    aria-describedby="nombre-estado">
                             @if (count($domains) > 1)
@@ -229,7 +229,7 @@
                 <p class="text-sm text-white/50">{{ __(config('landing.counter.text'), ['count' => number_format($mailboxCount, 0, ',', '.'), 'domain' => $mainDomain]) }}</p>
             @endif
 
-            <ul class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-white/35">
+            <ul class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-white/50">
                 <li>Desde 0,42 €/mes</li><li aria-hidden="true">·</li><li>Sin permanencia</li><li aria-hidden="true">·</li><li>IVA incluido</li>
             </ul>
         </div>
@@ -247,7 +247,7 @@
                 {{-- Barra de la ventana --}}
                 <div class="flex items-center gap-2 border-b border-white/[0.07] bg-white/[0.03] px-4 py-3" aria-hidden="true">
                     <span class="size-3 rounded-full bg-[#ff5f57]"></span><span class="size-3 rounded-full bg-[#febc2e]"></span><span class="size-3 rounded-full bg-[#28c840]"></span>
-                    <div class="mx-auto flex items-center gap-2 rounded-md bg-white/[0.05] px-3 py-1 font-mono text-xs text-white/45">
+                    <div class="mx-auto flex items-center gap-2 rounded-md bg-white/[0.05] px-3 py-1 font-mono text-xs text-white/50">
                         <svg viewBox="0 0 16 16" class="size-3 fill-green-400/80"><path d="M8 1a3.5 3.5 0 0 0-3.5 3.5V6H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1h-.5V4.5A3.5 3.5 0 0 0 8 1Zm2 5H6V4.5a2 2 0 1 1 4 0V6Z"/></svg>
                         webmail.{{ $mainDomain }}
                     </div>
@@ -260,12 +260,12 @@
                         <div class="rounded-lg bg-white px-3 py-2 text-center text-[13px] font-semibold text-tinta">Redactar</div>
                         <ul class="mt-5 space-y-0.5 text-white/55">
                             <li class="flex justify-between rounded-md bg-white/[0.07] px-3 py-1.5 font-medium text-white">Recibidos <span class="font-mono text-amarillo">3</span></li>
-                            <li class="px-3 py-1.5">Enviados</li><li class="px-3 py-1.5">Borradores</li><li class="flex justify-between px-3 py-1.5">Spam <span class="font-mono text-white/30">0</span></li><li class="px-3 py-1.5">Papelera</li>
+                            <li class="px-3 py-1.5">Enviados</li><li class="px-3 py-1.5">Borradores</li><li class="flex justify-between px-3 py-1.5">Spam <span class="font-mono text-white/50">0</span></li><li class="px-3 py-1.5">Papelera</li>
                         </ul>
                         <div class="mt-6 rounded-lg border border-white/[0.07] p-3">
-                            <p class="text-[11px] uppercase tracking-wider text-white/35">Espacio</p>
+                            <p class="text-[11px] uppercase tracking-wider text-white/50">Espacio</p>
                             <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10"><div class="h-full w-[12%] rounded-full bg-gradient-to-r from-amarillo to-rojo"></div></div>
-                            <p class="mt-1.5 font-mono text-[11px] text-white/40">12 % usado</p>
+                            <p class="mt-1.5 font-mono text-[11px] text-white/50">12 % usado</p>
                         </div>
                     </aside>
 
@@ -278,10 +278,10 @@
                                 <div class="flex items-baseline justify-between gap-3">
                                     <p @class(['truncate font-semibold', 'text-white' => $mine, 'text-white/60' => ! $mine])
                                        @if ($mine) x-text="name" data-ph-mask @endif>{{ $mine ? '' : $mail['from'] }}</p>
-                                    <span class="shrink-0 font-mono text-[11px] text-white/35">{{ ['09:41', 'ayer', 'lun'][$loop->index] ?? '' }}</span>
+                                    <span class="shrink-0 font-mono text-[11px] text-white/50">{{ ['09:41', 'ayer', 'lun'][$loop->index] ?? '' }}</span>
                                 </div>
                                 <p @class(['truncate', 'text-white/90' => $mine, 'text-white/50' => ! $mine])>{{ $mail['subject'] }}</p>
-                                <p class="truncate text-white/35">{{ $mail['snippet'] }}</p>
+                                <p class="truncate text-white/50">{{ $mail['snippet'] }}</p>
                             </li>
                         @endforeach
                         <li class="h-24 md:h-40"></li>
@@ -316,9 +316,9 @@
 
     {{-- FUNCIONA CON TODO --}}
     <section class="px-4 py-14 sm:px-6">
-        <p class="text-center font-mono text-xs uppercase tracking-[0.25em] text-white/35">Funciona con las apps que ya usas</p>
+        <p class="text-center font-mono text-xs uppercase tracking-[0.25em] text-white/50">Funciona con las apps que ya usas</p>
         <div class="hc-marquee mx-auto mt-8 max-w-5xl overflow-hidden">
-            <div class="hc-marquee-track flex w-max gap-14 text-xl font-semibold tracking-tight text-white/40">
+            <div class="hc-marquee-track flex w-max gap-14 text-xl font-semibold tracking-tight text-white/50">
                 @foreach ([1, 2] as $copy)
                     @foreach (['Mail de iPhone', 'Gmail para Android', 'Outlook', 'Thunderbird', 'Mail de Mac', 'Webmail', 'Cualquier app IMAP'] as $app)
                         <span class="whitespace-nowrap" @if ($copy === 2) aria-hidden="true" @endif>{{ $app }}</span>
@@ -334,7 +334,7 @@
         <div class="mx-auto max-w-6xl">
             <div class="hc-reveal max-w-2xl">
                 <p class="font-mono text-xs uppercase tracking-[0.25em] text-amarillo">Por qué nosotros</p>
-                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">El correo como debería ser. <span class="text-white/40">Tuyo, y de nadie más.</span></h2>
+                <h2 class="mt-4 text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">El correo como debería ser. <span class="text-white/50">Tuyo, y de nadie más.</span></h2>
             </div>
 
             <div class="mt-14 grid gap-4 md:grid-cols-6">
@@ -345,12 +345,12 @@
                     <p class="mt-3 max-w-md text-white/55">{{ $blocks[1]['text'] }}</p>
                     {{-- Visual: un sobre cifrado --}}
                     <div class="mt-10 rounded-xl border border-white/[0.07] bg-black/40 p-5 font-mono text-[12.5px] leading-relaxed" aria-hidden="true">
-                        <p class="text-white/35"># así viaja tu correo</p>
-                        <p><span class="text-white/40">Received:</span> <span class="text-white/70">from mail.{{ $mainDomain }}</span></p>
+                        <p class="text-white/50"># así viaja tu correo</p>
+                        <p><span class="text-white/50">Received:</span> <span class="text-white/70">from mail.{{ $mainDomain }}</span></p>
                         <p class="pl-4 text-white/70">(using <span class="text-amarillo">TLS</span> with cipher <span class="text-amarillo">ECDHE</span>)</p>
-                        <p><span class="text-white/40">Authentication-Results:</span> <span class="text-green-400">spf=pass dkim=pass dmarc=pass</span></p>
-                        <p><span class="text-white/40">X-Spam-Status:</span> <span class="text-green-400">No</span><span class="text-white/40">, revisado por Rspamd</span></p>
-                        <p><span class="text-white/40">X-Anuncios:</span> <span class="text-white/70">ninguno</span><span class="hc-caret"></span></p>
+                        <p><span class="text-white/50">Authentication-Results:</span> <span class="text-green-400">spf=pass dkim=pass dmarc=pass</span></p>
+                        <p><span class="text-white/50">X-Spam-Status:</span> <span class="text-green-400">No</span><span class="text-white/50">, revisado por Rspamd</span></p>
+                        <p><span class="text-white/50">X-Anuncios:</span> <span class="text-white/70">ninguno</span><span class="hc-caret"></span></p>
                     </div>
                 </div>
                 <div class="hc-reveal hc-card hc-ring hc-spot relative overflow-hidden p-7 md:col-span-2">
@@ -393,7 +393,7 @@
                         <div class="bg-[#0e0d0c] p-6">
                             <dt class="sr-only">{{ $label }}</dt>
                             <dd class="font-mono text-3xl font-semibold tracking-tight text-white">{{ $value }}</dd>
-                            <dd class="mt-1 text-sm text-white/45">{{ $label }}</dd>
+                            <dd class="mt-1 text-sm text-white/50">{{ $label }}</dd>
                         </div>
                     @endforeach
                 </dl>
@@ -404,7 +404,7 @@
             <div class="hc-reveal hc-ring relative overflow-hidden rounded-2xl bg-black/60 shadow-2xl shadow-black/60"
                  x-data="{ shown: 0, lines: 9 }"
                  x-init="new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); let t = setInterval(() => { shown++; if (shown >= lines) clearInterval(t) }, 260) } }).observe($el)">
-                <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3 font-mono text-xs text-white/40">
+                <div class="flex items-center justify-between border-b border-white/[0.07] px-4 py-3 font-mono text-xs text-white/50">
                     <span>mail-monitor</span><span>cada 10 min</span>
                 </div>
                 <div class="space-y-1.5 p-5 font-mono text-[13px]" aria-label="Comprobaciones automáticas del servidor">
@@ -421,11 +421,11 @@
                     ] as [$check, $state])
                         <p class="flex items-center justify-between gap-4 transition-all duration-500"
                            :class="shown > {{ $loop->index }} ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'">
-                            <span class="text-white/70"><span class="text-white/25">$</span> {{ $check }}</span>
+                            <span class="text-white/70"><span class="text-white/50">$</span> {{ $check }}</span>
                             <span class="flex items-center gap-2 text-green-400"><span class="size-1.5 rounded-full bg-green-400"></span>{{ $state }}</span>
                         </p>
                     @endforeach
-                    <p class="pt-3 text-white/35" x-show="shown >= lines" x-transition.opacity>→ si algo falla, nos avisa al móvil al momento<span class="hc-caret"></span></p>
+                    <p class="pt-3 text-white/50" x-show="shown >= lines" x-transition.opacity>→ si algo falla, nos avisa al móvil al momento<span class="hc-caret"></span></p>
                 </div>
             </div>
         </div>
@@ -481,7 +481,7 @@
                     {{-- Así le llega al asistente (ejemplo, con la dirección del visitante si ya la ha elegido) --}}
                     <div class="ph-no-capture rounded-2xl border border-white/[0.08] bg-black/50 p-5 shadow-2xl shadow-black/40"
                          x-data="{ get address() { return $store.signup.email || @js('tunombre@'.$mainDomain) } }" aria-hidden="true">
-                        <div class="flex items-center gap-2 text-xs text-white/40">
+                        <div class="flex items-center gap-2 text-xs text-white/50">
                             <span class="grid size-6 place-items-center rounded-md" style="background-color: {{ $helpers['claude']['color'] ?? '#D97757' }}26; color: {{ $helpers['claude']['color'] ?? '#D97757' }}">
                                 <span class="size-3.5 [&>svg]:size-full [&>svg]:fill-current">{!! file_get_contents(resource_path('svg/ai/claude.svg')) !!}</span>
                             </span>
@@ -580,21 +580,21 @@
                                             <p class="text-5xl font-semibold tracking-tight">Gratis</p>
                                         @else
                                             @if ($hasOffer)
-                                                <p class="text-sm text-white/45">
+                                                <p class="text-sm text-white/50">
                                                     <del aria-label="Antes">{{ Money::format(PlanGroups::perMonth($plan, $plan['price_cents'])) }}/mes</del>
                                                     <span class="ml-1 rounded-full bg-amarillo/20 px-2 py-0.5 text-xs font-bold text-amarillo">{{ $plan['offer']->label }}</span>
                                                 </p>
                                             @endif
                                             <p class="text-5xl font-semibold tracking-[-0.03em]">
-                                                {{ Money::format(PlanGroups::perMonth($plan, $plan['effective_price_cents'])) }}<span class="ml-1 text-base font-normal tracking-normal text-white/45">/mes</span>
+                                                {{ Money::format(PlanGroups::perMonth($plan, $plan['effective_price_cents'])) }}<span class="ml-1 text-base font-normal tracking-normal text-white/50">/mes</span>
                                             </p>
                                             @if ($yearly)
-                                                <p class="mt-2 text-sm text-white/45">Pago anual de {{ Money::format($plan['effective_price_cents']) }}.</p>
+                                                <p class="mt-2 text-sm text-white/50">Pago anual de {{ Money::format($plan['effective_price_cents']) }}.</p>
                                             @endif
                                             @if ($hasOffer && $plan['offer']->duration === 'repeating' && $plan['offer']->duration_months)
-                                                <p class="mt-1 text-sm text-white/45">Los primeros {{ $plan['offer']->duration_months }} meses; después, {{ Money::format($plan['price_cents']) }}{{ $per }}.</p>
+                                                <p class="mt-1 text-sm text-white/50">Los primeros {{ $plan['offer']->duration_months }} meses; después, {{ Money::format($plan['price_cents']) }}{{ $per }}.</p>
                                             @elseif ($hasOffer && $plan['offer']->duration === 'once')
-                                                <p class="mt-1 text-sm text-white/45">El primer pago; después, {{ Money::format($plan['price_cents']) }}{{ $per }}.</p>
+                                                <p class="mt-1 text-sm text-white/50">El primer pago; después, {{ Money::format($plan['price_cents']) }}{{ $per }}.</p>
                                             @endif
                                         @endif
                                     </div>
@@ -604,7 +604,7 @@
 
                                     <div class="mt-6">
                                         @if ($plan['is_free'])
-                                            <p x-cloak x-show="$store.signup.needsPaidPlan" class="mb-3 text-sm text-white/45">Los nombres cortos necesitan un plan de pago.</p>
+                                            <p x-cloak x-show="$store.signup.needsPaidPlan" class="mb-3 text-sm text-white/50">Los nombres cortos necesitan un plan de pago.</p>
                                         @endif
                                         <a href="{{ route('signup', ['plan' => $plan['slug']]) }}"
                                            data-plan="{{ $plan['slug'] }}" data-free="{{ $plan['is_free'] ? 1 : 0 }}" data-offer="{{ $hasOffer ? 1 : 0 }}"
@@ -631,7 +631,7 @@
                         </article>
                     @endforeach
                 </div>
-                <p class="mt-8 text-center text-sm text-white/40">Pago seguro con Stripe · 14 días de desistimiento · Cancela desde tu cuenta</p>
+                <p class="mt-8 text-center text-sm text-white/50">Pago seguro con Stripe · 14 días de desistimiento · Cancela desde tu cuenta</p>
             @endif
         </div>
     </section>
@@ -655,7 +655,7 @@
                                     <details class="group mt-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-4 py-2.5">
                                         <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-medium">
                                             {{ $guide['name'] }}
-                                            <span class="text-white/40 transition group-open:rotate-45" aria-hidden="true">+</span>
+                                            <span class="text-white/50 transition group-open:rotate-45" aria-hidden="true">+</span>
                                         </summary>
                                         <ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-white/55">
                                             @foreach ($guide['steps'] as $step)
@@ -712,9 +712,9 @@
                     <span class="flex h-5 w-5 flex-col overflow-hidden rounded-[5px] ring-1 ring-white/20" aria-hidden="true">
                         <span class="h-1/4 bg-rojo"></span><span class="h-1/2 bg-amarillo"></span><span class="h-1/4 bg-rojo"></span>
                     </span>
-                    <span>unagrandeylibre<span class="text-white/40">.es</span></span>
+                    <span>unagrandeylibre<span class="text-white/50">.es</span></span>
                 </a>
-                <p class="mt-3 max-w-xs text-sm text-white/45">Correo hecho en España.</p>
+                <p class="mt-3 max-w-xs text-sm text-white/50">Correo hecho en España.</p>
                 <a href="{{ route('status') }}" class="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1 text-xs text-white/55 transition hover:text-white">
                     <span class="size-1.5 rounded-full bg-green-400"></span> Estado del servicio
                 </a>
@@ -729,7 +729,7 @@
                 </ul>
             </nav>
         </div>
-        <p class="mx-auto mt-12 max-w-6xl font-mono text-xs text-white/30">© {{ now()->year }} unagrandeylibre.es</p>
+        <p class="mx-auto mt-12 max-w-6xl font-mono text-xs text-white/50">© {{ now()->year }} unagrandeylibre.es</p>
     </footer>
 </div>
 </x-layouts.site>

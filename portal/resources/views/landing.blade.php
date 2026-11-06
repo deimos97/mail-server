@@ -135,7 +135,7 @@
                     <ul class="divide-y divide-stone-100" aria-hidden="true">
                         @foreach ($preview['inbox'] as $mail)
                             @php $mine = $loop->first; @endphp
-                            <li @class(['flex gap-4 px-5 py-4', 'border-l-4 border-rojo bg-amarillo/10' => $mine, 'opacity-60' => ! $mine])>
+                            <li @class(['flex gap-4 px-5 py-4', 'border-l-4 border-rojo bg-amarillo/10' => $mine, 'text-stone-600' => ! $mine])>
                                 <span @class(['flex size-10 shrink-0 items-center justify-center rounded-full font-bold',
                                               'bg-rojo text-white' => $mine, 'bg-stone-200 text-stone-500' => ! $mine])
                                       @if ($mine) x-text="name.charAt(0)" data-ph-mask @endif>{{ $mine ? '' : mb_substr($mail['from'], 0, 1) }}</span>
@@ -155,10 +155,12 @@
                 </div>
 
                 {{-- Ilustración: alguien da su correo en una ventanilla de la Administración. La viñeta es una imagen
-                     (tebeo, como los anuncios de X; public/img/ventanilla.webp) y el bocadillo va encima en HTML, con el
+                     (tebeo, como los anuncios de X; resources/img/ventanilla-*.webp) y el bocadillo va encima en HTML, con el
                      nombre que haya elegido el visitante; la parte de arriba a la izquierda de la imagen está libre para él --}}
                 <figure class="relative overflow-hidden rounded-3xl ring-1 ring-stone-200" role="img" :aria-label="'Ilustración: una persona da su correo, ' + address + ', en una ventanilla'">
-                    <img src="{{ asset('img/ventanilla.webp') }}" width="1040" height="694" alt="" loading="lazy" decoding="async" class="block w-full">
+                    <img src="{{ Vite::asset('resources/img/ventanilla-1040.webp') }}"
+                         srcset="{{ Vite::asset('resources/img/ventanilla-720.webp') }} 720w, {{ Vite::asset('resources/img/ventanilla-1040.webp') }} 1040w"
+                         sizes="(min-width: 1024px) 520px, calc(100vw - 2rem)" width="1040" height="694" alt="" loading="lazy" decoding="async" class="block w-full">
                     <div class="absolute left-[4%] top-[6%] z-10 w-fit max-w-[72%] rounded-2xl bg-white px-3 py-2 shadow-lg ring-2 ring-tinta sm:rounded-3xl sm:px-4 sm:py-3" aria-hidden="true">
                         <p class="text-xs font-semibold text-stone-500 sm:text-sm">{{ $preview['bubble'] }}</p>
                         <p class="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-sm font-bold leading-tight sm:text-lg" data-ph-mask>

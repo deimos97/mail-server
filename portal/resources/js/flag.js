@@ -4,8 +4,9 @@
 // - Escudo opcional: si el canvas lleva data-escudo="/ruta.svg", se dibuja en la franja amarilla, a 1/3
 //   del largo desde el asta. Hoy no se usa (decisión: bandera minimalista).
 // - Se pausa fuera de pantalla y con la pestaña oculta; con prefers-reduced-motion se dibuja quieta.
-// - Sin GPU (WebGL por software: SwiftShader, llvmpipe…) se dibuja una vez y quieta: animarla en CPU
-//   bloquearía la página (y es lo que miden Lighthouse y PageSpeed).
+// - Sin GPU (WebGL por software: SwiftShader, llvmpipe…) no se monta: compilar y dibujar en CPU bloquea la
+//   página más de medio segundo en un móvil lento (y es lo que miden Lighthouse y PageSpeed). Se queda el
+//   fondo CSS del hero, con los mismos colores.
 // - Se pinta a resolución reducida y a 30 fps: la bandera es una imagen suave y así gasta mucho menos.
 // - Si no hay WebGL, no hace nada: el fondo CSS del hero ya tiene los colores de la bandera.
 
@@ -84,7 +85,7 @@ export async function mountFlag(canvas) {
 
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     const renderer = debug ? gl.getParameter(debug.UNMASKED_RENDERER_WEBGL) : '';
-    const software = /swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer);
+    if (/swiftshader|llvmpipe|software|softpipe|basic render/i.test(renderer)) return;
 
     const program = gl.createProgram();
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
@@ -125,7 +126,7 @@ export async function mountFlag(canvas) {
     resize();
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const isStill = () => software || reduced.matches;
+    const isStill = () => reduced.matches;
     let visible = true;
     let frame = null;
     let last = 0;
