@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Checkout;
 use App\Models\Mailbox;
 use App\Models\Plan;
+use App\Models\PlanPrice;
 use App\Services\AdPixel;
 use App\Services\MailboxBilling;
 use App\Services\PaidSignup;
@@ -31,6 +32,9 @@ class PlanController extends Controller
             'subscription' => $subscription,
             'pendingFree' => $subscription?->onGracePeriod(),
             'fitsFree' => $fitsFree,
+            // Su precio, si el plan ha cambiado de precio desde que lo contrató: lo conserva (D-007)
+            'ownPriceCents' => $subscription ? PlanPrice::whereIn('stripe_price_id', $subscription->items->pluck('stripe_price'))
+                ->where('plan_id', $mailbox->plan_id)->where('price_cents', '!=', $mailbox->plan?->price_cents)->value('price_cents') : null,
             'aliasCount' => $mailbox->aliases()->count(),
             // Si no puede pasar a gratis, cancelar es perderlo: la página enseña las fechas antes y después
             'loss' => $subscription && ! $fitsFree ? $this->plans->lossDates($subscription) : null,

@@ -49,6 +49,7 @@
             @foreach ($group['plans'] as $plan)
                 @php
                     $option = $byId[$plan->id]; $enabled = ! $option['current'] && ! $option['reason'];
+                    $cents = ($option['current'] ? $ownPriceCents : null) ?? $plan->effectivePriceCents();
                     $yearly = $plan->interval === 'year'; $twinned = $group['plans']->count() > 1;
                 @endphp
                 <label @if ($twinned) x-show="period[@js($group['key'])] === @js($yearly ? 'year' : 'month')" @if ($period[$group['key']] !== ($yearly ? 'year' : 'month')) x-cloak @endif @endif @class([
@@ -61,16 +62,19 @@
                     <span class="flex-1">
                         <span class="flex items-baseline justify-between gap-3">
                             <span class="text-lg font-bold">{{ $group['name'] }}</span>
-                            <span class="text-right font-bold">{{ $plan->is_free ? 'Gratis' : Money::format(PlanGroups::perMonth($plan, $plan->effectivePriceCents())).'/mes' }}</span>
+                            <span class="text-right font-bold">{{ $plan->is_free ? 'Gratis' : Money::format(PlanGroups::perMonth($plan, $cents)).'/mes' }}</span>
                         </span>
                         @if ($yearly && ! $plan->is_free)
-                            <span class="block text-sm text-stone-500">Pago anual de {{ Money::format($plan->effectivePriceCents()) }}.</span>
+                            <span class="block text-sm text-stone-500">Pago anual de {{ Money::format($cents) }}.</span>
                         @endif
                         @if ($plan->features)
                             <span class="mt-1 block text-sm text-stone-600">{{ implode(' · ', $plan->features) }}</span>
                         @endif
                         @if ($option['current'])
                             <span class="mt-2 inline-block rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-semibold text-green-800">Tu plan actual</span>
+                            @if ($ownPriceCents)
+                                <span class="mt-1 block text-sm text-stone-600">Conservas tu precio mientras no cambies de plan.</span>
+                            @endif
                         @elseif ($option['reason'])
                             <span class="mt-2 block text-sm text-stone-600">{{ $option['reason'] }}</span>
                         @elseif (($lost = $aliasCount - (int) $plan->max_aliases) > 0)

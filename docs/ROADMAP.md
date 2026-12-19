@@ -251,7 +251,7 @@ Probar la web entera (también en un iPhone, Thunderbird y Outlook) y pasar el f
 - [x] (2026-12-19, D-031) Diccionario de palabras prohibidas en el admin para buzones y alias, con variantes (cifras por letras, símbolos en medio, letras repetidas) y excepciones; comandos `names:scan` y `mailbox:ban`
 - [x] (2026-12-19, D-031) Baneados 9 buzones gratis con nombres de odio u ofensivos, sin aviso por email (decisión del dueño). De pago no hay ninguno que contactar. Copia previa en `/root/baneos-precios-2026-12-19/`
 - [x] (2026-12-19, D-033, `610a405`) Precios nuevos en la web y en Stripe live; las suscripciones de antes siguen con su Price. De paso, arreglado `StripeCatalog`: Stripe no deja archivar un Price mientras es el predeterminado, y cambiar un precio desde el admin se quedaba a medias (la web con el nuevo y el cobro con el viejo)
-- [ ] `KickMailboxConnections` falla siempre en la cola: `portal-queue.service` lleva `NoNewPrivileges` y no puede usar `sudo`. Al desconectar un dispositivo, sus conexiones abiertas no se cortan (las nuevas sí se rechazan). `mailbox:ban` no depende de esto
+- [x] (2026-12-19) «Cambiar de plan» enseña a cada cliente el precio que paga, no el nuevo, y avisa de que lo conserva mientras no cambie de plan
 - [ ] **Dueño:** revisar los anuncios de X: los que digan «0,42 €/mes» hay que pararlos o cambiarlos a 1,66 €/mes
 
 ### Abrir altas (hecho el 2026-10-09, `7326012`)

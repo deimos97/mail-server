@@ -7,6 +7,7 @@ use App\Models\Checkout;
 use App\Models\Mailbox;
 use App\Models\Plan;
 use App\Models\User;
+use App\Services\MailboxBilling;
 use App\Services\StripeCatalog;
 use Database\Seeders\DemoPlansSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -74,6 +75,15 @@ class PlanChangeTest extends TestCase
         $this->get("/cuenta/plan/{$free->id}")->assertOk()->assertSee('Tu plan actual')->assertSee('Básico')
             ->assertSee('plan: '.$free->plan_id.', current: '.$free->plan_id, false)   // de entrada, el plan actual
             ->assertSee('Elige otro plan');
+    }
+
+    public function test_a_customer_keeps_seeing_the_price_they_pay_after_a_price_change(): void
+    {
+        $mailbox = $this->paidMailbox('mini-anual');
+        $this->plan('mini-anual')->update(['price_cents' => 2400]);
+
+        $this->actingAs($this->user)->get("/cuenta/plan/{$mailbox->id}")->assertOk()
+            ->assertSee('Pago anual de 4,99 €')->assertSee('Conservas tu precio')->assertDontSee('2,00 €');
     }
 
     public function test_free_to_paid_goes_through_checkout(): void
@@ -152,11 +162,11 @@ class PlanChangeTest extends TestCase
         config(['lifecycle.free_closed_at' => now()->addMinute()->utc()->toDateTimeString()]);
         $mailbox = $this->paidMailbox('basico');
 
-        $this->assertTrue(app(\App\Services\MailboxBilling::class)->fitsFree($mailbox));
+        $this->assertTrue(app(MailboxBilling::class)->fitsFree($mailbox));
         $this->actingAs($this->user)->get("/cuenta/plan/{$mailbox->id}")->assertSee('Gratis')->assertDontSee('Cancelar mi plan');
 
         config(['lifecycle.free_closed_at' => now()->subMinute()->utc()->toDateTimeString()]);
-        $this->assertFalse(app(\App\Services\MailboxBilling::class)->fitsFree($mailbox));
+        $this->assertFalse(app(MailboxBilling::class)->fitsFree($mailbox));
         $this->get("/cuenta/plan/{$mailbox->id}")->assertSee('Cancelar mi plan')->assertSee('Mini')
             ->assertDontSee('Este buzón no puede pasar al plan gratis');
         $this->post("/cuenta/plan/{$mailbox->id}", ['plan' => $this->plan('gratis')->id])->assertSessionHasErrors('plan');
@@ -169,7 +179,7 @@ class PlanChangeTest extends TestCase
         config(['lifecycle.free_closed_at' => now()->subMinute()->utc()->toDateTimeString()]);
         $mailbox = $this->paidMailbox('mini-anual');
 
-        app(\App\Services\MailboxBilling::class)->ended(['id' => 'sub_1', 'metadata' => ['mailbox_id' => $mailbox->id], 'items' => ['data' => []]]);
+        app(MailboxBilling::class)->ended(['id' => 'sub_1', 'metadata' => ['mailbox_id' => $mailbox->id], 'items' => ['data' => []]]);
 
         $this->assertSame('mini-anual', $mailbox->fresh()->plan->slug);          // no pasa a gratis
         Mail::assertQueued(LifecycleNotice::class, fn ($mail) => $mail->type === 'ended');
