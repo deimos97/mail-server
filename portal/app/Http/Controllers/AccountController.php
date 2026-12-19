@@ -50,7 +50,7 @@ class AccountController extends Controller
     /** "Descargar una copia": la prepara root en segundo plano y avisamos por email. */
     public function requestExport(Request $request, int $mailbox, MailboxExports $exports): RedirectResponse
     {
-        $mailbox = Mailbox::where('user_id', $request->user()->id)->where('status', '!=', 'deleted')->findOrFail($mailbox);
+        $mailbox = Mailbox::where('user_id', $request->user()->id)->where('status', '!=', 'deleted')->where('active', true)->findOrFail($mailbox);
 
         try {
             $exports->request($request->user(), $mailbox);

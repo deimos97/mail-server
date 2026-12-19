@@ -2,9 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Models\Mailbox;
 use App\Models\Plan;
+use App\Services\Experiments;
 use Database\Seeders\DemoPlansSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\Concerns\UsesMailserverDatabase;
 use Tests\TestCase;
 
@@ -29,7 +32,7 @@ class LandingTest extends TestCase
     /** La portada guarda su config en la primera visita y la restaura en cada una: sin esto, los cambios de config de un test no cuentan */
     private function resetLandingBaseline(): void
     {
-        (new \ReflectionProperty(\App\Services\Experiments::class, 'baseline'))->setValue(null, null);
+        (new \ReflectionProperty(Experiments::class, 'baseline'))->setValue(null, null);
     }
 
     public function test_landing_shows_visible_plans_with_their_offer(): void
@@ -71,6 +74,15 @@ class LandingTest extends TestCase
         $this->assertSame(2, substr_count($html, 'aria-label="Forma de pago"'));
     }
 
+    public function test_texts_take_the_cheapest_price_from_the_plans(): void
+    {
+        Plan::where('slug', 'mini-anual')->update(['price_cents' => 1200]);
+
+        $this->get('/')->assertOk()
+            ->assertSee('Desde 1,00 € al mes')->assertSee('(12,00 € en un solo pago al año)')
+            ->assertDontSee(':precio_desde')->assertDontSee('0,42 €');
+    }
+
     public function test_preview_steps_and_switching_sections(): void
     {
         $this->get('/')
@@ -81,7 +93,7 @@ class LandingTest extends TestCase
     public function test_the_counter_shows_only_from_the_minimum_and_without_internal_mailboxes(): void
     {
         config(['landing.counter.min' => 2]);
-        $make = fn (string $local, string $tier) => \App\Models\Mailbox::create(['domain_id' => 1, 'tier' => $tier, 'quota_bytes' => 1,
+        $make = fn (string $local, string $tier) => Mailbox::create(['domain_id' => 1, 'tier' => $tier, 'quota_bytes' => 1,
             'local_part' => $local, 'email' => "$local@unagrandeylibre.es", 'password' => 'x', 'status' => 'active']);
         $make('anabel', 'free');
         $make('javier', 'system');
@@ -89,7 +101,7 @@ class LandingTest extends TestCase
         $this->get('/')->assertDontSee('Ya somos');
 
         $make('pepito', 'basic');
-        \Illuminate\Support\Facades\Cache::forget('landing.mailbox_count');
+        Cache::forget('landing.mailbox_count');
         $this->get('/')->assertSee('Ya somos 2 con dirección @unagrandeylibre.es');
     }
 

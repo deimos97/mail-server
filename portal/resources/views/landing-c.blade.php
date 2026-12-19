@@ -230,7 +230,7 @@
             @endif
 
             <ul class="mx-auto mt-4 flex max-w-2xl flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-widest text-white/50">
-                <li>Desde 0,42 €/mes</li><li aria-hidden="true">·</li><li>Sin permanencia</li><li aria-hidden="true">·</li><li>IVA incluido</li>
+                <li>Desde {{ $fromPrice }}/mes</li><li aria-hidden="true">·</li><li>Sin permanencia</li><li aria-hidden="true">·</li><li>IVA incluido</li>
             </ul>
         </div>
 
@@ -695,7 +695,7 @@
             <div class="hc-aurora r -bottom-20 -right-20 h-72 w-72" aria-hidden="true"></div>
             <div class="relative">
                 <h2 class="text-4xl font-extrabold tracking-[-0.03em] text-balance sm:text-6xl">Tu nombre te está esperando.</h2>
-                <p class="mx-auto mt-5 max-w-lg text-lg text-white/60">Elígelo antes de que lo haga otro. Desde 0,42 € al mes.</p>
+                <p class="mx-auto mt-5 max-w-lg text-lg text-white/60">Elígelo antes de que lo haga otro. Desde {{ $fromPrice }} al mes.</p>
                 <a href="#top" @click.prevent="window.scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('nombre')?.focus({ preventScroll: true }), 500)"
                    class="mt-10 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 text-base font-semibold text-tinta transition hover:bg-amarillo">
                     Elegir mi dirección <span aria-hidden="true">→</span>

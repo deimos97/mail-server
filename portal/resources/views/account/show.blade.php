@@ -41,7 +41,14 @@
                 @php($subscription = $subscriptions->get('mailbox:'.$mailbox->id))
                 @php($subscription = $subscription && ! $subscription->ended() ? $subscription : null)
                 @php($state = $states->get($mailbox->id))
-                @if ($state?->unpaid_since)
+                @if ($state?->banned_at)
+                    <div class="border-b border-stone-100 bg-rojo/5 p-4 text-sm sm:p-5">
+                        <p class="font-semibold text-rojo">
+                            Hemos cerrado este buzón porque la dirección incumple la <a href="{{ route('legal', 'uso-aceptable') }}" class="underline">política de uso aceptable</a>.
+                            Si crees que es un error, o quieres una copia de tu correo, escríbenos a {{ config('mail.support_address') }}.
+                        </p>
+                    </div>
+                @elseif ($state?->unpaid_since)
                     <div class="border-b border-stone-100 bg-rojo/5 p-4 text-sm sm:p-5">
                         <p class="font-semibold text-rojo">
                             @if ($mailbox->status === 'suspended')
@@ -91,7 +98,9 @@
                         </p>
                     </div>
                     <div class="flex flex-wrap gap-2">
-                        <a href="{{ route('account.plan', $mailbox->id) }}" class="rounded-xl px-4 py-2 font-semibold text-rojo ring-1 ring-rojo/40 hover:bg-rojo/5">Cambiar de plan</a>
+                        @unless ($state?->banned_at)
+                            <a href="{{ route('account.plan', $mailbox->id) }}" class="rounded-xl px-4 py-2 font-semibold text-rojo ring-1 ring-rojo/40 hover:bg-rojo/5">Cambiar de plan</a>
+                        @endunless
                         @if ($subscription)
                             <form method="POST" action="{{ route('account.billing') }}">@csrf
                                 <button class="rounded-xl px-4 py-2 font-semibold ring-1 ring-stone-300 hover:bg-stone-50">Gestionar pago y facturas</button>
@@ -262,6 +271,7 @@
                     </div>
                 </details>
 
+                @unless ($state?->banned_at)   {{-- cerrado: doveadm no puede sacar la copia; la piden a soporte --}}
                 @php($export = $exports->get($mailbox->id))
                 <details class="group border-t border-stone-100 text-sm" @if ($export?->isDownloadable() || $export?->status === 'pending') open @endif>
                     <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-4 font-bold sm:px-5 [&::-webkit-details-marker]:hidden">
@@ -286,6 +296,7 @@
                         @endif
                     </div>
                 </details>
+                @endunless
             </article>
         @endforeach
 

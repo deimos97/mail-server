@@ -12,7 +12,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->call([ReservedNamesSeeder::class, NameRulesSeeder::class]);
+        $this->call([ReservedNamesSeeder::class, BannedWordsSeeder::class, NameRulesSeeder::class]);
 
         if (! app()->isProduction()) {
             $this->call([LocalMailserverSeeder::class, DemoPlansSeeder::class]);

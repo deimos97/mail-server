@@ -14,7 +14,7 @@ use Illuminate\Support\Str;
  * ¿Se puede coger este nombre de buzón? Lo usa la comprobación en vivo de la landing y, en la
  * Fase 2, la creación del buzón (que debe volver a comprobar justo antes del INSERT).
  *
- * Orden: normalizar → reglas de formato → reservados → buzones, alias y reservas de otros → sobrecoste.
+ * Orden: normalizar → reglas de formato → reservados y palabras prohibidas → buzones, alias y reservas de otros → sobrecoste.
  * Pendiente (Fase 4): cuarentena de nombres liberados (D-009).
  *
  * $reservationOwner: token del alta en curso (signup.token); su propia reserva no cuenta como cogida.
@@ -22,6 +22,8 @@ use Illuminate\Support\Str;
 class NameAvailability
 {
     private const MAX_SUGGESTIONS = 3;
+
+    public function __construct(private BannedWords $banned) {}
 
     public function check(string $input, Domain $domain, bool $withSuggestions = true, ?string $reservationOwner = null): NameCheck
     {
@@ -33,7 +35,7 @@ class NameAvailability
                 suggestions: $withSuggestions ? $this->suggest($localPart, $domain, $rule, $reservationOwner) : []);
         }
 
-        if ($this->isReserved($localPart)) {
+        if ($this->isReserved($localPart) || $this->banned->match($localPart)) {
             return new NameCheck(NameCheck::UNAVAILABLE, $localPart, $domain->name, 'Este nombre no está disponible.',
                 suggestions: $withSuggestions ? $this->suggest($localPart, $domain, $rule, $reservationOwner) : []);
         }

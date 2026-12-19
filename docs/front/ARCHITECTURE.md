@@ -75,6 +75,7 @@ portal.mailbox_reservations        nombre retenido durante el onboarding
   id, domain_id, local_part, session_id/user_id, expires_at
 
 portal.reserved_names              nombres que no se pueden coger
+portal.banned_words                palabras que ningún nombre ni alias puede llevar (D-031)
   id, pattern, reason (sistema|marca|ofensivo|premium), price_cents (futura tienda)
 
 portal.name_rules                  reglas de nombre editables desde el admin

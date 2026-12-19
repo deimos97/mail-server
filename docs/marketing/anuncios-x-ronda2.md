@@ -1,5 +1,7 @@
 # Anuncios de X · ronda 2 (2026-10-21)
 
+> **Precios desfasados desde el 2026-12-19 (D-033):** el Mini pasa de 0,42 a **1,66 €/mes** (19,90 € al año). No reutilices estos textos ni estas imágenes sin cambiar el precio.
+
 Tras la prueba (D-030) y el cierre del gratis (D-032). Lo que mejor fue: «Ayuntamiento lápiz» (la funcionaria joven, CTR 1,10 %) y «Correos» (el señor mayor). Nueva tanda: chicas españolas guapas tras el mostrador con caras exageradas (boca abierta, embobada, pícara). Nada de insinuación sexual: X la rechaza o la manda a revisión manual.
 
 El precio siempre **al mes** (el Mini, 0,42 €/mes; en la web se ve al lado «Pago anual de 4,99 €»). No usar «gratis» ni «se paga cada mes».

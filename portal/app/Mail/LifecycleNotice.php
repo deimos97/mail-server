@@ -11,7 +11,7 @@ use Illuminate\Queue\SerializesModels;
 
 /**
  * Avisos del ciclo de vida de un buzón (D-009). Tipos: payment_failed, cancelled, ended, downgraded, aliases_trimmed, reactivated,
- * suspended, deletion_warning, deleted, inactive_warning, inactive_deleted.
+ * suspended, deletion_warning, deleted, inactive_warning, inactive_deleted, banned.
  */
 class LifecycleNotice extends Mailable implements ShouldQueue
 {
@@ -29,6 +29,7 @@ class LifecycleNotice extends Mailable implements ShouldQueue
         'deleted' => 'Hemos borrado tu correo',
         'inactive_warning' => 'Hace mucho que no usas tu correo',
         'inactive_deleted' => 'Hemos borrado tu correo por inactividad',
+        'banned' => 'Hemos cerrado tu correo por incumplir las normas de uso',
     ];
 
     public function __construct(public string $type, public string $address, public ?string $date = null, public ?string $deleteDate = null,

@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Checkout;
 use App\Models\Mailbox;
 use App\Models\Plan;
+use App\Services\AdPixel;
+use App\Services\MailboxBilling;
 use App\Services\PaidSignup;
 use App\Services\PlanChange;
 use Illuminate\Http\RedirectResponse;
@@ -21,7 +23,7 @@ class PlanController extends Controller
     {
         $mailbox = $this->mailbox($request, $mailbox);
         $subscription = $this->plans->subscription($mailbox);
-        $fitsFree = app(\App\Services\MailboxBilling::class)->fitsFree($mailbox);
+        $fitsFree = app(MailboxBilling::class)->fitsFree($mailbox);
 
         return view('account.plan', [
             'mailbox' => $mailbox,
@@ -89,7 +91,7 @@ class PlanController extends Controller
         }
 
         if ($ready) {
-            app(\App\Services\AdPixel::class)->purchase((int) $checkout->plan?->effectivePriceCents(), 'checkout-'.$checkout->id);
+            app(AdPixel::class)->purchase((int) $checkout->plan?->effectivePriceCents(), 'checkout-'.$checkout->id);
         }
 
         return $ready
@@ -99,7 +101,9 @@ class PlanController extends Controller
 
     private function mailbox(Request $request, int $id): Mailbox
     {
-        return Mailbox::where('user_id', $request->user()->id)->whereIn('status', ['active', 'suspended'])->where('tier', '!=', 'system')
+        return Mailbox::where('user_id', $request->user()->id)->whereIn('status', ['active', 'suspended'])
+            ->where('active', true)   // un buzón baneado no se puede recuperar pagando
+            ->where('tier', '!=', 'system')
             ->with('plan', 'user', 'usage')->findOrFail($id);
     }
 }

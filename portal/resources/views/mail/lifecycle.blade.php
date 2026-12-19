@@ -68,6 +68,13 @@ Hace más de 6 meses que nadie entra en **{{ $address }}**. Los buzones gratis s
 
 Si quieres conservarlo, entra en tu correo antes del {{ $date }}. Si no, lo borraremos.
 @break
+@case('banned')
+# Hemos cerrado tu correo
+
+Hemos cerrado **{{ $address }}** porque la dirección incumple nuestra [política de uso aceptable]({{ route('legal', 'uso-aceptable') }}): no admitimos nombres ofensivos ni que puedan incitar al odio. Ya no recibe correo y no puedes entrar ni enviar.
+
+Si crees que es un error, o quieres una copia de tu correo, escríbenos a {{ $support }}.
+@break
 @case('inactive_deleted')
 # Hemos borrado tu correo por inactividad
 
