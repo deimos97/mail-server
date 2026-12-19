@@ -252,7 +252,7 @@ Probar la web entera (también en un iPhone, Thunderbird y Outlook) y pasar el f
 - [x] (2026-12-19, D-031) Baneados 9 buzones gratis con nombres de odio u ofensivos, sin aviso por email (decisión del dueño). De pago no hay ninguno que contactar. Copia previa en `/root/baneos-precios-2026-12-19/`
 - [x] (2026-12-19, D-033, `610a405`) Precios nuevos en la web y en Stripe live; las suscripciones de antes siguen con su Price. De paso, arreglado `StripeCatalog`: Stripe no deja archivar un Price mientras es el predeterminado, y cambiar un precio desde el admin se quedaba a medias (la web con el nuevo y el cobro con el viejo)
 - [x] (2026-12-19) «Cambiar de plan» enseña a cada cliente el precio que paga, no el nuevo, y avisa de que lo conserva mientras no cambie de plan
-- [ ] **Dueño:** revisar los anuncios de X: los que digan «0,42 €/mes» hay que pararlos o cambiarlos a 1,66 €/mes
+- [x] (2026-12-19) Anuncios de X con «0,42 €/mes»: parados (confirmado por el dueño). Antes de reactivar alguno, cambiar el precio a 1,66 €/mes
 
 ### Abrir altas (hecho el 2026-10-09, `7326012`)
 - [x] `SIGNUP_OPEN=true`, `APP_INDEXABLE=true` y sitemap con la ayuda, los textos legales y `/estado`. Se abrió antes de terminar el calentamiento: los amigos que prueban ayudan a calentar el dominio
