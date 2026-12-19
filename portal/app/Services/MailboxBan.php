@@ -10,6 +10,7 @@ use App\Models\OauthToken;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use RuntimeException;
+use Throwable;
 
 /**
  * Cerrar un buzón gratis por incumplir el uso aceptable (D-031). Deja de recibir, de entrar y de enviar,
@@ -36,7 +37,11 @@ class MailboxBan
         $state->fill(['banned_at' => now(), 'ban_reason' => $reason])->save();
         $mailbox->update(['status' => 'suspended', 'active' => false]);
         OauthToken::where('mailbox_id', $mailbox->id)->whereNull('revoked_at')->update(['revoked_at' => now()]);
-        KickMailboxConnections::dispatch($mailbox->email);
+        try {
+            KickMailboxConnections::dispatchSync($mailbox->email);   // sin cola: su servicio no puede usar sudo
+        } catch (Throwable $e) {
+            report($e);
+        }
         Log::info("Baneado {$mailbox->email}: {$reason}");
 
         if ($notify && $email = $mailbox->user?->email) {

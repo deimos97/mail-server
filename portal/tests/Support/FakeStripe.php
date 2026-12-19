@@ -47,6 +47,13 @@ class FakeStripe implements ClientInterface
 
         [$resource, $id] = $this->split($path);
 
+        // Como Stripe: un Price no se archiva mientras sea el predeterminado de su producto
+        if ($resource === 'prices' && $id && ($params['active'] ?? null) === false
+            && collect($this->objects['products'] ?? [])->contains('default_price', $id)) {
+            return [json_encode(['error' => ['type' => 'invalid_request_error',
+                'message' => 'This price cannot be archived because it is the default price of its product.']]), 400, []];
+        }
+
         $body = match (true) {
             strtoupper($method) === 'GET' && $id === null => ['object' => 'list', 'data' => array_values($this->objects[$resource] ?? []), 'has_more' => false, 'url' => '/v1/'.$resource],
             strtoupper($method) === 'GET' => $this->objects[$resource][$id] ?? null,

@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Jobs\KickMailboxConnections;
 use App\Mail\LifecycleNotice;
 use App\Models\BannedWord;
 use App\Models\Domain;
@@ -11,13 +10,13 @@ use App\Models\MailboxState;
 use App\Models\Plan;
 use App\Models\User;
 use App\Services\BannedWords;
+use App\Services\MailProvision;
 use App\Services\NameAvailability;
 use App\Services\NameCheck;
 use Database\Seeders\BannedWordsSeeder;
 use Database\Seeders\DemoPlansSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Queue;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\Concerns\UsesMailserverDatabase;
 use Tests\TestCase;
@@ -34,7 +33,6 @@ class BannedNamesTest extends TestCase
         $this->setUpMailserverDatabase();
         $this->seed([BannedWordsSeeder::class, DemoPlansSeeder::class]);
         Mail::fake();
-        Queue::fake();
         $this->user = User::factory()->create(['email' => 'ana@gmail.com']);
     }
 
@@ -84,6 +82,10 @@ class BannedNamesTest extends TestCase
     public function test_banning_a_free_mailbox_closes_it_and_can_be_undone(): void
     {
         $mailbox = $this->mailbox('gratis', 'pepe88');
+        $this->mock(MailProvision::class, function ($mock) use ($mailbox) {
+            $mock->shouldReceive('enabled')->andReturn(true);
+            $mock->shouldReceive('kick')->once()->with($mailbox->email);
+        });
 
         $this->artisan('names:scan')->expectsOutputToContain('pepe88@unagrandeylibre.es')->assertSuccessful();
         $this->artisan('mailbox:ban', ['emails' => [$mailbox->email]])->assertSuccessful();
@@ -94,7 +96,6 @@ class BannedNamesTest extends TestCase
         $this->assertNotNull(MailboxState::for($mailbox->id)->banned_at);
         Mail::assertQueued(LifecycleNotice::class, fn ($m) => $m->type === 'banned' && $m->hasTo('ana@gmail.com')
             && str_contains($m->render(), 'política de uso aceptable'));
-        Queue::assertPushed(KickMailboxConnections::class);
 
         $this->actingAs($this->user)->get(route('account'))->assertOk()
             ->assertSee('Hemos cerrado este buzón')->assertDontSee('Cambiar de plan');

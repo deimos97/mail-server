@@ -67,13 +67,15 @@ class StripeCatalog
                 'tax_behavior' => 'inclusive',
                 'metadata' => ['plan_id' => $plan->id],
             ]);
-            if ($current) {
-                $stripe->prices->update($current->id, ['active' => false]);
-            }
             $plan->stripe_price_id = $price->id;
             PlanPrice::create(['plan_id' => $plan->id, 'stripe_price_id' => $price->id,
                 'price_cents' => $plan->price_cents, 'interval' => $plan->interval]);
+            // Primero el predeterminado: Stripe no deja archivar un Price mientras lo sea
             $stripe->products->update($plan->stripe_product_id, ['default_price' => $price->id]);
+            $plan->saveQuietly();   // si falla el archivado, ya se vende al precio nuevo
+            if ($current) {
+                $stripe->prices->update($current->id, ['active' => false]);
+            }
         }
 
         $plan->saveQuietly();
